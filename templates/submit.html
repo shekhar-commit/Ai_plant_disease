@@ -1,0 +1,209 @@
+{% extends 'base.html' %} {% block pagetitle %} {{ selected_crop }} Result {% endblock pagetitle %} {% block body %}
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="row mb-5 text-center">
+        <div class="col-lg-10 mx-auto">
+            <h1 class="display-4" style="padding-top: 2%; font-weight: 700; color: rgb(4, 54, 4);">
+                <!-- <b>{{ selected_crop }} 🍃</b> -->
+            </h1>
+            <p class="lead" style="font-weight: 500; color: black;">
+                Disease Detection Result
+            </p>
+        </div>
+    </div>
+
+    <!-- ========================= -->
+    <!-- INVALID IMAGE CASE -->
+    <!-- ========================= -->
+    {% if validation_error %}
+    <div class="row mb-4">
+        <div class="col-lg-10 mx-auto">
+            <div class="p-4 shadow rounded-lg text-center" style="background-color: #ffe5e5; color: #b30000; border: 1px solid #ffb3b3; border-radius: 15px;">
+                <h3>❌ Invalid Image</h3>
+                <hr>
+                <p><b>{{ validation_error }}</b></p>
+                <p>Please upload a clear crop / leaf image for disease detection.</p>
+
+                {% if uploaded_image %}
+                <div class="mt-4">
+                    <h5 style="color: #333;"><b>📷 Uploaded Image</b></h5>
+                    <img src="{{ uploaded_image }}" width="300" height="300" style="border-radius: 12px; object-fit: cover; margin-top: 15px;">
+                </div>
+                {% endif %}
+
+                <div class="mt-4">
+                    <a href="/index" class="btn btn-success px-4 py-2" style="background-color: #05380b;">
+                        Try Another Image
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+
+    <!-- ========================= -->
+    <!-- Prediction Summary -->
+    <!-- ========================= -->
+    <div class="row mb-4">
+        <div class="col-lg-10 mx-auto">
+            <div class="p-4 bg-white shadow rounded-lg text-center" style="border-radius: 15px;">
+                <h4 style="color: #05380b;"><b>🌱 Prediction Summary</b></h4>
+                <hr>
+                <p><b>Selected Crop:</b> {{ selected_crop }}</p>
+                <p><b>Prediction Result:</b> {{ title }}</p>
+                <p><b>Confidence:</b> {{ confidence }}%</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================= -->
+    <!-- Uploaded Image -->
+    <!-- ========================= -->
+    <div class="row mb-4">
+        <div class="col-md-8 mx-auto">
+            <div class="p-4 bg-white shadow rounded-lg text-center" style="border-radius: 15px;">
+                <h5><b>📷 Uploaded Leaf Image</b></h5>
+                <img src="{{ uploaded_image }}" width="350" height="350" style="border-radius: 12px; object-fit: cover; margin-top: 15px;">
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================= -->
+    <!-- Description -->
+    <!-- ========================= -->
+    <div class="row mb-4">
+        <div class="col-lg-10 mx-auto">
+            <div class="p-5 bg-white shadow rounded-lg" style="border-radius: 15px;">
+                <h5><b>📘 Brief Description :</b></h5>
+                <p>{{ desc }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================= -->
+    <!-- Prevention + Supplement -->
+    <!-- ========================= -->
+    <div class="row mb-4">
+        <div class="col-md-6 mb-4">
+            <div class="p-5 bg-white shadow rounded-lg h-100" style="border-radius: 15px;">
+                <h5><b>🛡 Prevention Steps :</b></h5>
+                <p style="white-space: pre-line;">{{ prevent }}</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="p-5 bg-white shadow rounded-lg text-center h-100" style="border-radius: 15px;">
+                <h5><b>🧪 Recommended Supplement :</b></h5>
+
+                {% if simage %}
+                <br>
+                <img src="{{ simage }}" width="250" height="300" style="border-radius: 12px; object-fit: contain;">
+                <br><br> {% endif %}
+
+                <h6>{{ sname }}</h6>
+
+                {% if buy_link and buy_link != "#" %}
+                <a target="_blank" href="{{ buy_link }}">
+                    <button type="button" class="btn btn-success mt-3 px-4 py-2" style="background-color: #05380b;">
+                        Buy Product
+                    </button>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================= -->
+    <!-- SMART CROP ADVISORY -->
+    <!-- ========================= -->
+    {% if advisory %}
+    <div class="row mb-4">
+        <div class="col-lg-10 mx-auto">
+            <div class="p-5 shadow rounded-lg" style="background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border: 1px solid #c8e6c9; border-radius: 15px;">
+                <h3 class="text-center mb-4" style="color: #1b5e20;">
+                    <b>🌾 Smart Crop Advisory</b>
+                </h3>
+                <hr>
+
+                <div class="mb-4">
+                    <h5 style="color:#2e7d32;"><b>📌 Crop Status</b></h5>
+                    <p><b>Status:</b> {{ advisory.status }}</p>
+                    <p><b>Severity:</b> {{ advisory.severity }}</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 style="color:#2e7d32;"><b>📝 Summary</b></h5>
+                    <p>{{ advisory.summary }}</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 style="color:#2e7d32;"><b>💧 Water Advice</b></h5>
+                    <p>{{ advisory.water }}</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 style="color:#2e7d32;"><b>🌱 Fertilizer Advice</b></h5>
+                    <p>{{ advisory.fertilizer }}</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 style="color:#2e7d32;"><b>🧪 Nitrogen / Urea Advice</b></h5>
+                    <p>{{ advisory.nitrogen }}</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 style="color:#2e7d32;"><b>🧴 Spray / Treatment</b></h5>
+                    <p>{{ advisory.spray }}</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 style="color:#2e7d32;"><b>🛡 Safety / Protection Tips</b></h5>
+                    <p>{{ advisory.safety }}</p>
+                </div>
+
+                <div class="mb-2">
+                    <h5 style="color:#2e7d32;"><b>📅 Care Plan</b></h5>
+                    <p style="white-space: pre-line;">{{ advisory.care_plan }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ========================= -->
+    <!-- Translate Button -->
+    <!-- ========================= -->
+    <div class="text-center mt-4 mb-5">
+        <button onclick="showTranslateWidget()" class="btn btn-outline-primary px-4 py-2">
+            Translate Page
+        </button>
+        <div id="google_translate_element" style="display: none; text-align: center; margin-top: 20px;"></div>
+    </div>
+
+    {% endif %}
+
+</div>
+
+<!-- ========================= -->
+<!-- Google Translate Widget -->
+<!-- ========================= -->
+<script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en'
+        }, 'google_translate_element');
+    }
+
+    function showTranslateWidget() {
+        document.getElementById('google_translate_element').style.display = 'block';
+        googleTranslateElementInit();
+    }
+</script>
+
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+</script>
+
+{% endblock body %}
